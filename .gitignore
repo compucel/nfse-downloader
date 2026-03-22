@@ -1,0 +1,22 @@
+# Secrets e ambiente local
+.env
+.env.local
+api/.env
+web/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+web/dist/
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db
