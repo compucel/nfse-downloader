@@ -110,16 +110,17 @@ def check_config_org(user_id: str, config_id: str) -> None:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not allowed for this config")
 
 
-def check_report_org(user_id: str, report_id: str) -> None:
+def check_report_org(user_id: str, report_id: str, table: str = "nfse_download_reports") -> None:
     """
     Verify that the report belongs to an org the user is in.
     Raises 403 if not allowed.
+    table: tabela de relatórios a consultar (nfse_download_reports, nfe_download_reports, cte_download_reports).
     """
     if user_id == "__api_key__":
         return
     supabase = _get_supabase_admin()
     r = (
-        supabase.table("nfse_download_reports")
+        supabase.table(table)
         .select("org_id")
         .eq("id", report_id)
         .limit(1)
